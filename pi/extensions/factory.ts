@@ -1,4 +1,4 @@
-// Personal Factory runtime helpers. Only acts in factory-* agent panes and in sessions
+// Runtime helpers for Pi’s Factory subagent workflow. Only acts in factory-* agent panes and in sessions
 // that loaded /skill:factory-manager; every other session is untouched.
 const agent = process.env.PI_SUBAGENT_AGENT ?? "";
 const managerPane = agent === "factory-manager" || agent === "factory-plan-manager";

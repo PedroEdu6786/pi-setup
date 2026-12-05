@@ -1,6 +1,6 @@
 # Recover my Pi setup
 
-This is a manual snapshot of my user-level Pi setup. It includes settings, global instructions, 20 Pi agents, 6 shared agents, local extensions and their tests, the custom theme, and a credential-free MCP template. It does not change the live configuration or sync automatically.
+This is a manual snapshot of my user-level Pi setup. It includes settings, global instructions, 12 Pi agents, 6 shared agents, local extensions and their tests, the custom theme, and a credential-free MCP template. It does not change the live configuration or sync automatically.
 
 ## Restore
 
@@ -12,7 +12,7 @@ This is a manual snapshot of my user-level Pi setup. It includes settings, globa
    npm install -g @earendil-works/pi-coding-agent@1.8.0
    ```
 
-2. If restoring onto an existing installation, back up the destination directories first. Preview the copy; if it looks right, rerun the two `rsync` commands without `-n`. The copy replaces matching files, but does not delete other files.
+2. If restoring onto an existing installation, back up the destination directories first. Preview the copy; if it looks right, rerun the two `rsync` commands without `-n`. The copy replaces matching files, but does not delete other files. When updating an older snapshot, move the retired global overrides out of `$pi_dir/agents` first: `architect`, `code-design-adviser`, `ic-code-design-adviser`, `implementation-author`, `planner`, `reviewer`, `scout`, and `worker` (each ending in `.md`). The Pi subagent package can still provide its own versions of some of those names outside the Factory workflow.
 
    ```
    pi_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
@@ -33,7 +33,7 @@ This is a manual snapshot of my user-level Pi setup. It includes settings, globa
 
 | Dependency | What to restore separately |
 | --- | --- |
-| Skills and agent profiles | Restore `~/.agents/skills` and the referenced PersonalFactory `profiles/` from their source. Shared agents also reference the planning-council debate protocol under `~/.claude/skills`. |
+| Skills | Restore the Factory skills from your `~/.agents/skills` backup. The Pi agents use their own role definitions and the target project’s instructions and configured checks. Shared agents also reference the planning-council debate protocol under `~/.claude/skills`. |
 | Factory SQL lane | After restoring the Factory skills, make sure `factory-manager` and `factory-review` dispatch `sql-reviewer`, not the retired Factory-specific reviewer. Keep `factory-sql-validator` for owner-approved QA evidence. Remove `agents/factory-sql-reviewer.md` if restoring over the old snapshot. |
 | Palace Knowledge | Restore the skill and access to the vault from approved work sources. The vault is not in this repo. |
 | Machine-specific paths | Some agent definitions and instructions use absolute paths. Adjust them if your home directory or project locations change. |
