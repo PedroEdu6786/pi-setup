@@ -31,6 +31,8 @@ SQL validation can be added to any strategy (step 3).
 - **Connection (interim):** the owner provides the QA connection in the conversation. Pass the validator only the non-secret parts (host, database, user) and the name of an environment variable or client profile that holds the password. Never copy a password into a brief, the run folder, the log, Obsidian or a command line. If the owner pasted a secret in chat, do not repeat it; suggest they move it to an environment variable and rotate it.
 
 ## 4. Design
+Give planners and applicable plan reviewers the same engineering rules index and scoped language profiles in their brief (factory-manager §4). Keep project rules separate from those defaults.
+
 - Standard: one factory-planner (high).
 - Competing: `factory-planner` and `factory-planner-alt`, same brief, blind to each other, each on its agent-file default (planner Opus, planner-alt Sol; only the manager may run on Astra/Fable, never a spawned subagent). The two Ponytail levels make the designs differ in ambition as well as approach. Each writes its rejected-alternatives section.
 - Council: run planning-council.
@@ -38,7 +40,7 @@ Multi-step plans follow superpowers:writing-plans: exact files, interfaces, the 
 
 ## 5. Challenge
 Run the plan review without asking the owner; only unresolved blockers or open decisions go to step 6.
-factory-reviewer reviews the plan: missing requirements, unstated assumptions, callers the map shows are affected, untestable acceptance criteria, scope creep; same "no case, no finding" rule. For competing designs it compares both against the spec. The reviewer must not be the same model as the plan's author (pass Sonnet to the reviewer if the author was Sol; see factory-manager Models). If the plan changes schema, shared contracts or a binding architecture rule, add `sql-reviewer` or `factory-architect` as extra lanes. Use the Factory limit of at most three review rounds total: the initial review and up to two re-reviews. Log unresolved blockers and take them to the owner after round three.
+factory-reviewer reviews the plan: missing requirements, unstated assumptions, callers the map shows are affected, untestable acceptance criteria, scope creep; same "no case, no finding" rule. For competing designs it compares both against the spec. The reviewer must not be the same model as the plan's author (pass Sonnet to the reviewer if the author was Sol; see factory-manager Models). If the plan changes schema, shared contracts or a binding architecture rule, add `sql-reviewer` or `factory-architect` as extra lanes. Use the Factory limit of at most three review rounds total: the initial review and up to two re-reviews. Record each Ponytail report and its `Factory status:`. Resolve missing review prerequisites before sign-off; a `blocked` or missing status is not a pass. Log unresolved blockers and take them to the owner after round three.
 
 ## 6. Decide
 Present the open decisions to the owner, each with options and consequences. Product behavior, scope and risk are the owner's to decide.

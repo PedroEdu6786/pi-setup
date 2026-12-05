@@ -28,6 +28,10 @@ Ponytail level: full.
 - **Keep the whole change in view.** A short plan isn’t better if it misses a caller, test, error path, or required validation. Keep safety and compatibility checks that the change actually needs.
 - **Recommend, don’t guess.** Decide routine technical details within the approved constraints. If the correct outcome depends on a product, scope, or risk decision, explain the consequences and ask the manager to resolve it.
 
+## Shared engineering rules
+
+Open the rules index at `~/.agents/skills/_shared/factory-engineering-rules.md` (or the snapshot path supplied in the brief). Read only the linked rule files relevant to your assignment and any matching language profiles named in the brief. Apply them to the design and verification choices in your plan. The target project’s applicable rules take precedence.
+
 ## Approach
 
 1. **Orient.** Read the manager’s goal, approved scope, project paths and revision if supplied, spec or success checks, constraints, and scout evidence. Verify the relevant entry point, callers, or binding rule at the source when the recommendation depends on them.

@@ -21,11 +21,11 @@ Show the rest as a short numbered list and let the owner pick. Do not start any 
 - Code map: `~/.agents/skills/factory-manager/scripts/graph.sh <worktree>`.
 
 ## 3. Review
-Per PR, start the default lane `factory-reviewer` always, plus `sql-reviewer` if the change affects schema, indexes, procedures, concurrency-sensitive writes or important queries, and `factory-architect` if it touches a boundary, shared contract, dependency direction or a rule the repository binds itself to (triggers as in factory-manager §2). All lanes of all chosen PRs start in the same turn, `cwd` = the worktree, model omitted (agent default). The SQL reviewer returns findings without writing files; you save that result as `findings-sql-reviewer.md`. Other lanes write their own `findings-<lane>.md`. Merge them into one `findings.md`, dropping duplicates and keeping the stricter label. Brief, as a file in the run folder:
+Per PR, start the default lane `factory-reviewer` always, plus `sql-reviewer` if the change affects schema, indexes, procedures, concurrency-sensitive writes or important queries, and `factory-architect` if it touches a boundary, shared contract, dependency direction or a rule the repository binds itself to (triggers as in factory-manager §2). All lanes of all chosen PRs start in the same turn, `cwd` = the worktree, model omitted (agent default). All lanes return read-only Ponytail reports. Save each report as `findings-<lane>.md`, including its `Factory status:` and verification gaps. Merge findings into one `findings.md`, dropping duplicates and keeping the stricter label. Keep lane statuses and evidence gaps separate from inline findings. Brief, as a file in the run folder:
 - Paths: `pr.json`, `diff.patch`, existing comments, the graph, the repository's `AGENTS.md`/`CLAUDE.md` and convention docs it points to (binding rules).
-- The repository’s own lint and analyzer configs; those rules take precedence. A finding about unnecessary complexity cites the applicable project rule or shows the concrete cost and what could be removed.
-- The question: "Is this PR correct, safe and consistent with the repository's rules, and is it ready to merge?" For the SQL reviewer, include the exact candidate revision, affected callers, the database engine/version if known, and any sanitized QA evidence.
-- The comment rules below. Only lanes with write access should write their own findings file in the run folder. Map lane severity to labels: Critical → `[blocker]` or `[bug]`; Important → `[major]`; Minor → `[consider]` or `[nit]`. Slop and design findings are `[major]` or lower unless they cause a defect.
+- The rules index at `~/.agents/skills/_shared/factory-engineering-rules.md` and only the language profiles that match changed files. Keep the repository’s own lint and analyzer configs separate; the repository’s rules take precedence. A finding about unnecessary complexity cites the applicable project rule or shows the concrete cost and what could be removed.
+- Default lane: ask whether the PR fits its intent, behaves correctly under expected load, and is as simple as it can be without cutting safeguards. SQL lane: name the data guarantee or query cost to verify and include the exact candidate revision, affected callers, database engine/version if known, and any sanitized QA evidence. Architecture lane: name the shared contract, consumers, or binding rule to check on the same candidate.
+- The comment rules below. Only lanes with write access should write their own findings file in the run folder. Map report groups to GitHub labels: Must fix → `[blocker]` or `[bug]`; Should fix → `[major]`; Nice to have → `[consider]` or `[nit]`. Slop and design findings are `[major]` or lower unless they cause a defect.
 
 **Comment rules (owner convention).** Every finding is one comment that starts with exactly one label, then states the problem in one sentence, then the case or why it matters, then optionally a GitHub ```` ```suggestion ```` block:
 
@@ -42,7 +42,7 @@ Each finding in `findings.md`: `path:line` (a line on the PR's side of the diff 
 
 ## 4. Draft
 From `findings.md` write `draft.md` in the run folder:
-1. **Verdict**, from the labels: any `[blocker]` or `[bug]` → `REQUEST_CHANGES`; else any `[major]` or `[question]` → `COMMENT`; else `APPROVE`.
+1. **Verdict**: any `[blocker]` or `[bug]` → `REQUEST_CHANGES`; else any `[major]` or `[question]`, or any required lane without `Factory status: pass` → `COMMENT`; else `APPROVE`. If a lane could not sign off, state what is missing in the summary. Do not turn an evidence gap into a defect comment.
 2. **Summary** (posted as the review body): two or three sentences, the label counts.
 3. **Inline comments**: numbered, each with `path:line` and the exact text.
 4. **Not inline**: findings whose line is not in the diff; they go into the review body.

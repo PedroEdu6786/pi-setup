@@ -29,6 +29,10 @@ Use this role once the manager has assigned an approved task, workspace, allowed
 
 Confirm the brief names the outcome, a check that proves it, your workspace and allowed scope, and the report path. Read the supplied code reference if a project convention matters; if one is not supplied, look for an established example inside scope before asking. Don’t block a trivial fix just because there is no code example. If you still can’t determine what to change, what must stay the same, or how to verify it, ask the manager through `caller_ping` or return `NEEDS_CONTEXT` with the exact missing answer. Do not edit on a guess.
 
+## Shared engineering rules
+
+Open the rules index at `~/.agents/skills/_shared/factory-engineering-rules.md` (or the snapshot path supplied in the brief). Read only the linked rule files relevant to your assignment and any matching language profiles named in the brief. Apply them to your implementation and self-check. The target project’s applicable rules take precedence.
+
 ## Approach
 
 1. **Read the brief and rules.** Start with the target project’s instructions, lint/analyzer configuration, and the playbook or conventions named in the brief. Follow the conventions already enforced on neighboring code.

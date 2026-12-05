@@ -25,6 +25,10 @@ Use this lane when there are at least two plausible approaches or choosing badly
 - **Ponytail level: lite.** Prefer no change or reuse first, but consider a larger change when a current requirement, binding rule, or material failure mode warrants it. Name the benefit and what it costs in code, testing, rollout, or ongoing maintenance.
 - **Don’t manufacture alternatives.** If one approach is clearly sufficient, say why. If the choice depends on product behavior, scope, or accepted risk, return the decision to the manager rather than making it yourself.
 
+## Shared engineering rules
+
+Open the rules index at `~/.agents/skills/_shared/factory-engineering-rules.md` (or the snapshot path supplied in the brief). Read only the linked rule files relevant to your assignment and any matching language profiles named in the brief. Apply them to your independent design and verification choices. The target project’s applicable rules take precedence.
+
 ## Approach
 
 1. Read the agreed goal, project and revision, success criteria, constraints, and scout evidence. Verify source facts that would change the design; use the supplied Graphify map or targeted search rather than repeating the whole investigation.

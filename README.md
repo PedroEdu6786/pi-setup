@@ -26,7 +26,7 @@ This is a manual snapshot of my user-level Pi setup. It includes settings, globa
 
 ### What the skill snapshot covers
 
-- **Factory:** `factory-manager`, `factory-plan`, and `factory-review`, including their helper scripts.
+- **Factory:** `factory-manager`, `factory-plan`, and `factory-review`, including their helper scripts, the [engineering rules index](skills/_shared/factory-engineering-rules.md), individual rule files, and scoped TypeScript and C# profiles. Planners, workers, and review lanes open only the rules relevant to their assignment; project rules take precedence.
 - **Planning:** `planning-council`, `requirements`, `spec`, `plan`, `tasks`, and `implement`, including their bundled notes and the two shared SDD references they load.
 
 Install these skills in `~/.agents/skills/` only. Pi discovers them there; copying them into `$pi_dir/skills/` as well can create duplicate commands. Superpowers and Ponytail are restored from the package declarations instead. Other local, synced, and work-specific skills are not in this snapshot.
@@ -48,6 +48,25 @@ If you use Planning Council, its older templates and shared personas also refere
 | Palace Knowledge | Restore the skill and access to the vault from approved work sources. The vault is not in this repo. |
 | Machine-specific paths | Some agent definitions and instructions use absolute paths. Adjust them if your home directory or project locations change. |
 | Local tools | Install `fd` with your package manager rather than copying the machine-specific binary (macOS: `brew install fd`). Install Herdr separately if you want the Herdr integrations. |
+
+## Credits and upstream references
+
+Thanks to the projects that make this setup possible.
+
+| Used in this setup | What it provides |
+| --- | --- |
+| [Pi](https://github.com/earendil-works/pi) and [pi-interactive-subagents](https://github.com/HazAT/pi-interactive-subagents) | Agent harness and visible subagent panes. |
+| [Superpowers](https://github.com/obra/superpowers) and [Ponytail](https://github.com/DietrichGebert/ponytail) | Development workflows, small-change guidance, and the review format that inspired Factory's reports. |
+| [pi-style](https://github.com/quanpersie2001/pi-style) | Pi styling package. |
+| [Graphify](https://github.com/Graphify-Labs/graphify), [CodeGraph](https://github.com/colbymchenry/codegraph), and [GitHub CLI](https://github.com/cli/cli) | Code maps, repository navigation, and GitHub PR workflow tools. |
+
+The Factory engineering rules are written locally. The [local reference library](skills/_shared/factory-references/README.md) holds selected upstream instructions by category so agents can read them offline. The links below credit the originals; they are not installed dependencies:
+
+- [Google Engineering Practices](https://github.com/google/eng-practices) and [Google Style Guides](https://github.com/google/styleguide): review design, complexity, testing, and TypeScript type safety.
+- [.NET Runtime](https://github.com/dotnet/runtime), [VS Code](https://github.com/microsoft/vscode), [Awesome Copilot](https://github.com/github/awesome-copilot), and [AGENTS.md](https://github.com/agentsmd/agents.md): scoped agent guidance, project instructions, and .NET design and C# practices.
+- [Microsoft Cloud Design Patterns](https://github.com/mspnp/cloud-design-patterns) and the [Azure Architecture Center](https://learn.microsoft.com/en-us/azure/architecture/patterns/): explaining where a pattern fits and where it doesn't.
+- [ArchUnit](https://github.com/TNG/ArchUnit) and [dependency-cruiser](https://github.com/sverweij/dependency-cruiser): examples of checking architectural boundaries with tools.
+- [Uber Go Style Guide](https://github.com/uber-go/guide) and [Python PEPs](https://github.com/python/peps): cross-language research on error handling and idiomatic defaults.
 
 ## Check the extension tests
 
