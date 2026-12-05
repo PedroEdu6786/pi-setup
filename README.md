@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 - [`pi/`](pi/) — 12 agent prompts, local extensions and tests, package settings, and a custom theme.
-- [`skills/`](skills/) — Factory’s build, planning, and review workflows; the standalone Planning Council; and shared engineering rules.
+- [`skills/`](skills/) — Factory workflows, Planning Council, Slack handoffs, and shared engineering rules.
 - [`shared-agents/`](shared-agents/) — six Planning Council personas, each with a different review perspective.
 
 ## How I use it
@@ -42,6 +42,7 @@ flowchart LR
 | Agree on a plan before building | [`/skill:factory-plan`](skills/factory-plan/SKILL.md) clarifies scope and coordinates the design without implementing it. |
 | Stress-test a consequential design | [Planning Council](skills/planning-council/SKILL.md) compares independent proposals and hands off a spec and plan. It runs separately from Factory. |
 | Review a pull request | [`/skill:factory-review`](skills/factory-review/SKILL.md) runs the relevant review lanes and drafts feedback for approval. |
+| Close a session and hand work to another agent | [`/skill:slack-handoff <task>`](skills/slack-handoff/SKILL.md) saves the full handoff in Obsidian and sends a short prompt to your Slack self-DM after approval. |
 
 See the [Agent Index](AGENT-INDEX.md) for individual roles and the [engineering rules](skills/_shared/factory-engineering-rules.md) for what planners, builders, and reviewers check.
 

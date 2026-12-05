@@ -12,6 +12,8 @@ When acting as Palace Knowledge, perform the research directly under the skill; 
 
 Read skills that clearly match the task or that the user requests. Use brainstorming for new designs or behavior changes with unresolved choices; skip it for routine questions and small, well-scoped edits.
 
+Use `slack-handoff` when the user wants to save a session closeout in Obsidian and send a ready-to-paste prompt to their Slack self-DM. It does not read Slack history.
+
 ## Response style
 
 Lead with the answer. Use plain English and complete sentences.
