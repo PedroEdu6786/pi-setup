@@ -8,7 +8,7 @@ const COMPACTION_RETRY_GROWTH = 20_000;
 // 1. Ponytail level per agent. Runs at load, before Ponytail reads PONYTAIL_DEFAULT_MODE.
 const ponytailLevels: Record<string, string> = {
   "factory-reviewer": "lite",
-  "factory-sql-reviewer": "lite",
+  "sql-reviewer": "lite",
   "factory-architect": "lite",
   "factory-planner": "full",
   "factory-planner-alt": "lite",
@@ -21,7 +21,7 @@ const ABOVE_MEDIUM = new Set(["high", "xhigh", "max"]);
 
 // 3. Spawn guard: in Factory manager sessions, only these agents may be spawned, and only
 //    with these models (never Fable or Astra). Omitting `model` uses the agent file default.
-const ALLOWED_AGENTS = ["factory-scout", "factory-planner", "factory-planner-alt", "factory-worker", "factory-reviewer", "factory-sql-reviewer", "factory-architect", "factory-sql-validator", "factory-project-manager"];
+const ALLOWED_AGENTS = ["factory-scout", "factory-planner", "factory-planner-alt", "factory-worker", "factory-reviewer", "sql-reviewer", "factory-architect", "factory-sql-validator", "factory-project-manager"];
 const ALLOWED_MODELS = ["openrouter/anthropic/claude-opus-5.5", "openrouter/anthropic/claude-sonnet-5.5", "openrouter/anthropic/claude-haiku-5.5", "openrouter/openai/gpt-6.1-sol"];
 
 export function spawnViolation(input: { agent?: string; model?: string }): string | undefined {

@@ -7,7 +7,13 @@ const require = createRequire(resolve(process.env.PI_PACKAGE_DIR, "package.json"
 const jiti = require("jiti").createJiti(import.meta.url, {
   alias: { typebox: require.resolve("typebox"), "@earendil-works/pi-ai": resolve(process.env.PI_PACKAGE_DIR, "node_modules/@earendil-works/pi-ai/dist/index.js") },
 });
-const factory = (await jiti.import("../../factory.ts")).default;
+const { default: factory, spawnViolation } = await jiti.import("../../factory.ts");
+
+test("Factory permits the shared SQL reviewer and the separate QA validator", () => {
+  assert.equal(spawnViolation({ agent: "sql-reviewer" }), undefined);
+  assert.equal(spawnViolation({ agent: "factory-sql-validator" }), undefined);
+  assert.match(spawnViolation({ agent: "factory-sql-reviewer" }), /not allowed/);
+});
 
 function harness(trigger = "/skill:factory-manager") {
   const handlers = new Map();

@@ -1,6 +1,6 @@
 # Recover my Pi setup
 
-This is a manual snapshot of my user-level Pi setup. It includes settings, global instructions, 21 Pi agents, 6 shared agents, local extensions and their tests, the custom theme, and a credential-free MCP template. It does not change the live configuration or sync automatically.
+This is a manual snapshot of my user-level Pi setup. It includes settings, global instructions, 20 Pi agents, 6 shared agents, local extensions and their tests, the custom theme, and a credential-free MCP template. It does not change the live configuration or sync automatically.
 
 ## Restore
 
@@ -34,6 +34,7 @@ This is a manual snapshot of my user-level Pi setup. It includes settings, globa
 | Dependency | What to restore separately |
 | --- | --- |
 | Skills and agent profiles | Restore `~/.agents/skills` and the referenced PersonalFactory `profiles/` from their source. Shared agents also reference the planning-council debate protocol under `~/.claude/skills`. |
+| Factory SQL lane | After restoring the Factory skills, make sure `factory-manager` and `factory-review` dispatch `sql-reviewer`, not the retired Factory-specific reviewer. Keep `factory-sql-validator` for owner-approved QA evidence. Remove `agents/factory-sql-reviewer.md` if restoring over the old snapshot. |
 | Palace Knowledge | Restore the skill and access to the vault from approved work sources. The vault is not in this repo. |
 | Machine-specific paths | Some agent definitions and instructions use absolute paths. Adjust them if your home directory or project locations change. |
 | Local tools | Install `fd` with your package manager rather than copying the machine-specific binary (macOS: `brew install fd`). Install Herdr separately if you want the Herdr integrations. |
