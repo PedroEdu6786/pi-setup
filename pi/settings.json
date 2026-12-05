@@ -1,0 +1,40 @@
+{
+  "defaultProvider": "openrouter",
+  "defaultModel": "openai/gpt-6.2-sol",
+  "tuiMode": "fullscreen",
+  "markdown": {
+    "mermaid": "streaming"
+  },
+  "theme": "titanium",
+  "quietStartup": "header",
+  "piStyle": {
+    "startup": {
+      "mode": "off"
+    }
+  },
+  "packages": [
+    "git:github.com/HazAT/pi-interactive-subagents",
+    "npm:@quandev104/pi-style",
+    {
+      "source": "git:github.com/obra/superpowers@22f0b463e7a5e579904dd6211a520321035526f7",
+      "extensions": [],
+      "skills": [
+        "!skills/using-superpowers/SKILL.md"
+      ]
+    },
+    "npm:@dietrichgebert/ponytail@5.3.3"
+  ],
+  "terminal": {
+    "showImages": true,
+    "imageWidthCells": 60,
+    "showTerminalProgress": true
+  },
+  "hideThinkingBlock": true,
+  "images": {
+    "autoResize": true,
+    "blockImages": false
+  },
+  "showHardwareCursor": false,
+  "editorPaddingX": 0,
+  "outputPad": 1
+}

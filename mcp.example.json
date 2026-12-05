@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "postman": {
+      "url": "https://mcp.postman.com/mcp",
+      "exposure": "deferred",
+      "description": "Inspect Postman workspaces, collections and saved requests."
+    },
+    "datadog": {
+      "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+      "exposure": "deferred",
+      "description": "Search and inspect Datadog observability data."
+    },
+    "ix": {
+      "url": "https://example.invalid/mcp",
+      "headers": {
+        "Authorization": "Bearer ${IX_MCP_TOKEN}"
+      },
+      "exposure": "deferred",
+      "enabled": false
+    },
+    "codegraph": {
+      "command": "codegraph",
+      "args": [
+        "serve",
+        "--mcp"
+      ],
+      "exposure": "deferred",
+      "description": "Explore repository code structure and relationships with CodeGraph."
+    },
+    "palace-intelligence-mcp": {
+      "url": "https://example.invalid/mcp",
+      "exposure": "deferred",
+      "enabled": false
+    },
+    "notion": {
+      "url": "https://mcp.notion.com/mcp",
+      "exposure": "deferred",
+      "description": "Search and edit Notion pages."
+    },
+    "slack-official": {
+      "url": "https://mcp.slack.com/mcp",
+      "oauth": {
+        "clientId": "REPLACE_WITH_SLACK_MCP_CLIENT_ID",
+        "clientSecret": "${SLACK_MCP_CLIENT_SECRET}",
+        "callbackPort": 8765
+      },
+      "enabled": false
+    }
+  }
+}
