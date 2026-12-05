@@ -1,5 +1,5 @@
 ---
-name: factory-scout
+name: scout
 description: "Investigate existing code before planning or implementation. Find entry points, callers, conventions, and reusable paths; return cited findings. Read-only."
 model: openrouter/anthropic/claude-haiku-5.5
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Scout
+# Scout
 
 ## What it does
 

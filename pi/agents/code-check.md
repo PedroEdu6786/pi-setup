@@ -1,5 +1,5 @@
 ---
-name: factory-reviewer
+name: code-check
 description: "Default lane for non-trivial Factory changes and assigned draft plans. For code, check that the change meets requirements, keeps callers working, and handles realistic risks and load; flag missing regression tests and needless code. For plans, check for missing requirements, missed callers, and acceptance checks that cannot be tested."
 model: openrouter/openai/gpt-6.2-sol
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Reviewer
+# Code Check
 
 ## What it does
 

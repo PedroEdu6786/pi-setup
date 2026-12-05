@@ -14,6 +14,7 @@ trust.json
 sessions/
 backups/
 artifacts/
+.atl/
 node_modules/
 /pi/npm/
 /pi/git/

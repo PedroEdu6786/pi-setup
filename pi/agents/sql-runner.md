@@ -1,5 +1,5 @@
 ---
-name: factory-sql-validator
+name: sql-runner
 description: "Check a bounded data assumption from schema or owner-approved read-only QA SQL. Return sanitized evidence, not a review verdict. Never connect to production."
 model: openrouter/anthropic/claude-sonnet-5.5
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory SQL Validator
+# SQL Runner
 
 ## What it does
 

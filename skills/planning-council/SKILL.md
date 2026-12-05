@@ -25,8 +25,7 @@ they can all live with — or the Chair arbitrates and records the dissent.
 The deliverable is **not code**. It is the canonical SDD planning artifacts — an
 adversarially-hardened `specs/<slug>/spec.md` and a design-level `specs/<slug>/plan.md` — plus a
 companion record (proposals, decisions with dissent, risks) good enough to hand to any
-implementer. The council **replaces `/spec` + `/plan`** with an adversarial version and hands
-off to `/tasks`; it never writes the file-level task breakdown or code.
+implementer. The council owns its templates, approval, and final handoff. It does not invoke another workflow or write the file-level task breakdown or code.
 
 ## Cuándo usar
 
@@ -39,7 +38,7 @@ trivial one-file changes, or when the plan already exists and the user wants imp
 Each rule counters a specific failure mode. Hold them through every phase:
 
 1. **Planning only.** The council never writes implementation code or the file-level task
-   breakdown (that is `/tasks` and `/implement`). Its only outputs are `spec.md`, `plan.md`, and
+   breakdown. Its only outputs are `spec.md`, `plan.md`, and
    the companion records. If the user asks to implement mid-session, finish the plan first — the
    plan is the deliverable.
 2. **The Main Problem is the anchor.** Phase 0 distills the brief into one or two sentences.
@@ -105,7 +104,7 @@ models, conventions relevant to the brief — spawn Explore agents if the surfac
 Derive a kebab-case session slug, then **detect the mode**:
 - **Greenfield** — no `specs/<slug>/spec.md` exists. The council authors the spec from scratch
   (Phase 2 writes it).
-- **Hardening** — `specs/<slug>/spec.md` already exists (e.g. the user ran `/spec`). Load it as
+- **Hardening** — `specs/<slug>/spec.md` already exists. Load it as
   the starting spec; the council still interrogates and attacks it, and Phase 2 becomes an
   *upgrade in place* rather than a fresh draft. If `specs/<slug>/plan.md` also exists, harden it
   too. Record what changed in `council/03-decisions.md`.
@@ -124,9 +123,7 @@ what the council will be forced to guess. Use AskUserQuestion for decision-shape
 (concrete options, batches ≤4), chat for open-ended ones. Every unanswered question becomes an
 explicit assumption with a risk note — never a silent guess.
 
-**Phase 2 — Spec draft (or upgrade).** Write `specs/<slug>/spec.md` in the **exact `/spec`
-contract template** (canonical source `/Users/PECRUZ/.agents/skills/spec/SKILL.md` — do not invent a parallel
-format): Problem, Goal, Requirements (Functional in **EARS** as `FR1, FR2…`; Technical as `TR1…`),
+**Phase 2 — Spec draft (or upgrade).** Write `specs/<slug>/spec.md` using the [council's specification template](references/templates.md#specmd): Problem, Goal, Requirements (Functional in **EARS** as `FR1, FR2…`; Technical as `TR1…`),
 Inputs & Outputs, Scope (in / out), Assumptions, Acceptance Criteria (`AC1…`, each tracing to an
 FR), Open Clarifications (`[NEEDS CLARIFICATION: …]` markers for gaps interrogation left open). In
 **hardening** mode, upgrade the existing file in place, preserving its IDs where possible. This
@@ -137,7 +134,7 @@ must be in the spec.
 **Phase 3 — Proposals (divergence).** Spawn 2–3 authors **in parallel, blind to each other**:
 rafachafa writes the pragmatist proposal, gamachiel the architectural one, kings the
 product-first one (when product-shaped). Each returns: approach, high-level phase outline (design
-level — not file-by-file tasks; that is `/tasks`), data-model changes, what it explicitly cuts,
+level — not file-by-file tasks), data-model changes, what it explicitly cuts,
 and the risks it already sees in its own design. Blind authorship is the point — it produces real
 alternatives, not three variations of one idea.
 
@@ -154,7 +151,7 @@ Orchestrate with the **Workflow tool** (this skill's instructions are your autho
 it); fall back to parallel Agent calls per round if Workflow is unavailable.
 
 **Phase 5 — Synthesis.** Merge the surviving (or arbitrated) proposal into `specs/<slug>/plan.md`
-in the **exact `/plan` contract template** (canonical source `/Users/PECRUZ/.agents/skills/plan/SKILL.md`):
+using the [council's plan template](references/templates.md#planmd):
 Approach, Components affected, Data model changes, Interfaces & contracts, Implementation phases
 (**high-level — no file-by-file tasks**), Dependencies & integrations, Risks & tradeoffs, Test
 strategy, Assumptions, Open decisions. Every part traces to spec IDs (FR/TR/AC). Write a decision
@@ -169,8 +166,8 @@ record to `specs/<slug>/` (templates and the concept→artifact mapping in
 
 | Path | Role | Contents |
 |---|---|---|
-| `specs/<slug>/spec.md` | **canonical (/spec)** | Problem, Goal, EARS reqs, I/O, scope, assumptions, acceptance criteria, open clarifications |
-| `specs/<slug>/plan.md` | **canonical (/plan)** | Approach, components, data-model, interfaces, high-level phases, deps, risks, test strategy |
+| `specs/<slug>/spec.md` | **Specification** | Problem, Goal, EARS reqs, I/O, scope, assumptions, acceptance criteria, open clarifications |
+| `specs/<slug>/plan.md` | **Design plan** | Approach, components, data-model, interfaces, high-level phases, deps, risks, test strategy |
 | `specs/<slug>/council/00-problem.md` | companion | Main Problem, context, constraints — the anchor |
 | `specs/<slug>/council/02-proposals.md` | companion | All proposals including rejected ones, with why they lost |
 | `specs/<slug>/council/03-decisions.md` | companion | Decision records for contested points, dissent verbatim |
@@ -179,8 +176,9 @@ record to `specs/<slug>/` (templates and the concept→artifact mapping in
 Then report in chat: the plan TLDR, which decisions were genuinely contested and who lost
 (grep `tick tick tick`), the assumptions the user still owes answers on, and the "you're not
 going to like this, but" items. The user gets a final pushback round — route pushback through a
-mini debate round, not a silent edit. Close with the handoff: **"Spec + plan are at
-`specs/<slug>/`. Run `/tasks` when ready."** — do not auto-run it.
+mini debate round, not a silent edit.
+
+**Council handoff.** Ask the owner to approve the plan. Until approval, label it **Draft** and list decisions or evidence still needed; never call a blocked plan ready. After explicit approval, mark the plan **Approved** and record the approval and any explicitly accepted risks in the council decision record. Then return the spec, plan, and decision record paths; the chosen approach and first implementation phase; the acceptance IDs and checks to carry forward; and any remaining prerequisites or accepted risks. This packet is the handoff to the owner or an implementer they choose. Do not invoke another skill, dispatch an implementer, or start implementation.
 
 ## Sizing (Chair announces; user can override)
 
@@ -196,15 +194,12 @@ over-engineering audit.
 The documents are the state. If a session was interrupted, re-read `specs/<slug>/` — `spec.md`,
 `plan.md`, and `council/*` — determine the last completed phase from which files exist and their
 content, and continue from there. No separate state file. (Note: a bare `spec.md` with no
-`council/` record means the user ran `/spec` directly, not the council — that is the **hardening**
+`council/` record means the spec was prepared outside the council — that is the **hardening**
 entry point, not a half-finished council run.)
 
 ## Referencias
 
 - `~/.claude/agents/<name>.md` — one subagent per persona; the charter is its system prompt
   (canonical behavior). Spawn by `agentType` / `subagent_type`; never inline the charter.
-- `/Users/PECRUZ/.agents/skills/spec/SKILL.md`, `plan/SKILL.md` — the canonical `spec.md` / `plan.md`
-  contract templates the council must emit; `tasks/SKILL.md`, `implement/SKILL.md` — the
-  downstream steps the council hands off to.
 - [references/debate-protocol.md](references/debate-protocol.md) — rounds, objection schema, ledger, ticks
-- [references/templates.md](references/templates.md) — companion-doc templates + concept→artifact mapping
+- [references/templates.md](references/templates.md) — council-owned spec, plan, and companion templates

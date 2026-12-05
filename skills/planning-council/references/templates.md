@@ -8,19 +8,17 @@ names, and code identifiers in English.
 
 | Council produces | File | Format owner |
 |---|---|---|
-| The specification | `specs/<slug>/spec.md` | **`/spec`** — follow its Output template verbatim (`~/.claude/skills/spec/SKILL.md`) |
-| The implementation plan | `specs/<slug>/plan.md` | **`/plan`** — follow its Output template verbatim (`~/.claude/skills/plan/SKILL.md`) |
+| The specification | `specs/<slug>/spec.md` | [Council specification template](#specmd) |
+| The implementation plan | `specs/<slug>/plan.md` | [Council plan template](#planmd) |
 | Problem anchor | `specs/<slug>/council/00-problem.md` | council (below) |
 | Proposals (incl. rejected) | `specs/<slug>/council/02-proposals.md` | council (below) |
 | Decision records + dissent | `specs/<slug>/council/03-decisions.md` | council (below) |
 | Full risks & test scenarios | `specs/<slug>/council/05-risks-and-tests.md` | council (below) |
 
-**Do not** reproduce or fork the `spec.md` / `plan.md` templates here — read them from the `/spec`
-and `/plan` skills so the contract can never drift. The council fills those templates with
-adversarially-hardened content; it does not redefine them.
+The council owns these templates; no other skill is needed to produce or read its deliverables.
 
 Two rules that make the record trustworthy:
-- **IDs match the spec** (`FR1`, `TR1`, `AC1` — the `/spec` scheme, no hyphen) so proposals,
+- **IDs match the spec** (`FR1`, `TR1`, `AC1`, no hyphen) so proposals,
   objections, and decisions all cite the same identifiers downstream.
 - **Attribute arguments to personas** as `name (Role)` — e.g. `ponykiller (Infra)`.
 
@@ -35,7 +33,59 @@ Two rules that make the record trustworthy:
 | Phase sequencing | `plan.md` → Implementation phases (high-level) |
 | Risks, tradeoffs, test strategy | `plan.md` → Risks / Test strategy (key items); full detail in `council/05-risks-and-tests.md` |
 | Deferred / cut scope | `spec.md` → Out of scope, with revisit trigger |
-| File-by-file tasks | **not the council's job** — produced by `/tasks` |
+| File-by-file tasks | Outside the council's handoff; the owner chooses how to proceed. |
+
+## `spec.md`
+
+```markdown
+# <Title> — Specification
+
+## Problem and goal
+<Who needs what and why; what outcome counts as success.>
+
+## Requirements
+- FR1: When <trigger>, the system shall <observable response>.
+- TR1: <Technical constraint and why it applies.>
+
+## Inputs and outputs
+<Relevant inputs, outputs, and error behavior; no implementation choices.>
+
+## Scope
+- In: <included behavior>
+- Out: <non-goals and revisit triggers, if known>
+
+## Assumptions
+<Unverified assumptions and the risk if they are wrong.>
+
+## Acceptance criteria
+- AC1 (FR1): Given <state>, when <action>, then <observable result>.
+
+## Open clarifications
+- [NEEDS CLARIFICATION: <question and why it matters>]
+```
+
+## `plan.md`
+
+```markdown
+# <Title> — Design Plan
+
+Status: <Draft or Approved; change only after explicit owner approval>
+
+## Approach and alternatives
+<Chosen design, why it won, meaningful alternatives, and decision-record links.>
+
+## Affected components, data model, and contracts
+<What changes, which consumers are affected, and what must stay compatible.>
+
+## Implementation phases
+<Ordered, high-level phases with FR/TR/AC IDs, dependencies, and a completion check for each.>
+
+## Risks and verification
+<Failure scenarios, rollout or rollback concerns where relevant, and checks mapped to acceptance IDs.>
+
+## Assumptions, prerequisites, and open decisions
+<What an implementer must verify or resolve before proceeding.>
+```
 
 ---
 

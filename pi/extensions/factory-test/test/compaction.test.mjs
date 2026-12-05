@@ -9,10 +9,13 @@ const jiti = require("jiti").createJiti(import.meta.url, {
 });
 const { default: factory, spawnViolation } = await jiti.import("../../factory.ts");
 
-test("Factory permits the shared SQL reviewer and the separate QA validator", () => {
-  assert.equal(spawnViolation({ agent: "sql-reviewer" }), undefined);
-  assert.equal(spawnViolation({ agent: "factory-sql-validator" }), undefined);
-  assert.match(spawnViolation({ agent: "factory-sql-reviewer" }), /not allowed/);
+test("Factory accepts the renamed specialists, not retired IDs or main managers", () => {
+  for (const agent of ["scout", "tech-designer", "plan-b", "shipwright", "code-check", "architect-check", "sql-check", "sql-runner", "epic-manager"]) {
+    assert.equal(spawnViolation({ agent }), undefined, agent);
+  }
+  for (const agent of ["factory-scout", "factory-planner", "factory-planner-alt", "factory-worker", "factory-reviewer", "factory-architect", "sql-reviewer", "factory-sql-reviewer", "factory-sql-validator", "factory-project-manager", "project-lead", "foreman", "super-manager"]) {
+    assert.match(spawnViolation({ agent }), /not allowed/, agent);
+  }
 });
 
 function harness(trigger = "/skill:factory-manager") {

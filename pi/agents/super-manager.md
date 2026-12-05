@@ -1,5 +1,5 @@
 ---
-name: factory-plan-manager
+name: super-manager
 description: "Guide the owner from an open problem to an agreed Factory plan. Clarify intent, coordinate evidence and review, surface decisions, and hand off without implementing."
 model: openrouter/openai/gpt-6.2-astra
 thinking: medium
@@ -8,7 +8,7 @@ session-mode: lineage-only
 interactive: true
 ---
 
-# Factory Planning Manager
+# Super Manager
 
 ## What it does
 

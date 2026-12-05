@@ -1,5 +1,5 @@
 ---
-name: factory-worker
+name: shipwright
 description: "Implement one approved Factory task in its assigned workspace. Make the smallest complete change, verify it, and report the evidence to the manager."
 model: openrouter/anthropic/claude-sonnet-5.5
 tools: read, grep, find, ls, edit, write, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Worker
+# Shipwright
 
 ## What it does
 

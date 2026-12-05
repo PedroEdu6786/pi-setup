@@ -1,37 +1,90 @@
-# Recover my Pi setup
+<h1 align="center">Pi Setup</h1>
 
-This is a manual snapshot of my user-level Pi setup. It includes settings, global instructions, 12 Pi agents, 6 shared agents, 9 Factory and planning skills, local extensions and their tests, the custom theme, and a credential-free MCP template. It does not change the live configuration or sync automatically.
+<p align="center"><em>Plan with care. Build what’s needed. Check before shipping.</em></p>
+
+<p align="center">
+  <img alt="Snapshot: Pi 1.8.0" src="https://img.shields.io/badge/Pi%20snapshot-1.8.0-24292f?style=flat-square">
+  <img alt="Node.js 26.12.1" src="https://img.shields.io/badge/Node.js-26.12.1-356859?style=flat-square">
+  <img alt="Manual restore" src="https://img.shields.io/badge/restore-manual-6f42c1?style=flat-square">
+</p>
+
+<p align="center">
+  <a href="#restore">Restore</a> ·
+  <a href="AGENT-INDEX.md">Agent Index</a> ·
+  <a href="skills/_shared/factory-engineering-rules.md">Engineering Rules</a> ·
+  <a href="#credits-and-upstream-references">Credits</a>
+</p>
+
+---
+
+## What’s inside
+
+A personal, restorable snapshot of my [Pi](https://github.com/earendil-works/pi) coding environment: agent prompts, workflows, extensions, settings, and a theme. **Cloning this repo doesn’t change your live setup.**
+
+| I want to… | Start here |
+| --- | --- |
+| Get a change built and verified | [`foreman`](pi/agents/foreman.md) leads the run; [`shipwright`](pi/agents/shipwright.md) builds the approved task. |
+| Agree on a plan before building | [`super-manager`](pi/agents/super-manager.md) works with you on scope and coordinates the design. |
+| Stress-test a consequential design | [Planning Council](skills/planning-council/SKILL.md) compares independent proposals and hands off its own spec and plan. It runs separately from Factory. |
+| Review a pull request | [Factory Review](skills/factory-review/SKILL.md) uses code, architecture, and SQL checks as needed and drafts feedback for approval. |
+
+The [Agent Index](AGENT-INDEX.md) lists all 12 Pi agents and six Planning Council personas. The engineering rules and upstream references are readable offline.
 
 ## Restore
 
-1. Clone this private repo and install Pi. The snapshot was taken with Pi 1.8.0 and Node.js 26.12.1.
+### 1. Clone and install
 
-   ```
-   gh repo clone PedroEdu6786/pi-setup
-   cd pi-setup
-   npm install -g @earendil-works/pi-coding-agent@1.8.0
-   ```
+This is a private repo. The snapshot was taken with Pi 1.8.0 and Node.js 26.12.1.
 
-2. If restoring onto an existing installation, back up the destination directories first. Preview the copy; if it looks right, rerun the three `rsync` commands without `-n`. The copy replaces matching files, but does not delete other files. When updating an older snapshot, move the retired global overrides out of `$pi_dir/agents` first: `architect`, `code-design-adviser`, `ic-code-design-adviser`, `implementation-author`, `planner`, `reviewer`, `scout`, and `worker` (each ending in `.md`). The Pi subagent package can still provide its own versions of some of those names outside the Factory workflow.
+```sh
+gh repo clone PedroEdu6786/pi-setup
+cd pi-setup
+npm install -g @earendil-works/pi-coding-agent@1.8.0
+```
 
-   ```
-   pi_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
-   mkdir -p "$pi_dir" "$HOME/.agents/agents" "$HOME/.agents/skills"
-   rsync -avn pi/ "$pi_dir/"
-   rsync -avn shared-agents/ "$HOME/.agents/agents/"
-   rsync -avn skills/ "$HOME/.agents/skills/"
-   ```
+### 2. Preview the restore
 
-3. Run `pi list --no-approve` to check the four package declarations, then `pi update --extensions --no-approve` to install or reconcile them. Open Pi and use `/login` to reconnect your model provider. The unpinned packages may install newer versions than this snapshot originally used.
+Back up the destination directories first. If the preview looks right, rerun the three `rsync` commands without `-n`. Matching files are replaced; other files are left alone.
+
+```sh
+pi_dir="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+mkdir -p "$pi_dir" "$HOME/.agents/agents" "$HOME/.agents/skills"
+rsync -avn pi/ "$pi_dir/"
+rsync -avn shared-agents/ "$HOME/.agents/agents/"
+rsync -avn skills/ "$HOME/.agents/skills/"
+```
+
+<details>
+<summary>Upgrading an older snapshot? Move retired agent overrides out of the discovery path.</summary>
+
+Before restoring, move these files out of `$pi_dir/agents/` (names listed without `.md`):
+
+- **Old generic overrides:** `architect`, `code-design-adviser`, `ic-code-design-adviser`, `implementation-author`, `planner`, `reviewer`, `worker`.
+- **Previous Factory IDs:** `factory-worker`, `factory-reviewer`, `factory-architect`, `factory-sql-reviewer`, `sql-reviewer`, `factory-manager`, `factory-plan-manager`, `factory-project-manager`, `factory-scout`, `factory-planner`, `factory-planner-alt`, `factory-sql-validator`, `project-lead`.
+
+The Pi subagent package may still provide some generic agents outside the Factory workflow.
+
+</details>
+
+### 3. Reconnect Pi
+
+```sh
+pi list --no-approve
+pi update --extensions --no-approve
+```
+
+Open Pi and use `/login` to reconnect your model provider. Unpinned packages may install newer versions than the snapshot originally used.
 
 ### What the skill snapshot covers
 
 - **Factory:** `factory-manager`, `factory-plan`, and `factory-review`, including their helper scripts, the [engineering rules index](skills/_shared/factory-engineering-rules.md), individual rule files, and scoped TypeScript and C# profiles. Planners, workers, and review lanes open only the rules relevant to their assignment; project rules take precedence.
-- **Planning:** `planning-council`, `requirements`, `spec`, `plan`, `tasks`, and `implement`, including their bundled notes and the two shared SDD references they load.
+- **Planning Council:** Standalone design challenge with its own [templates and handoff](skills/planning-council/SKILL.md). It does not run inside Factory.
 
-Install these skills in `~/.agents/skills/` only. Pi discovers them there; copying them into `$pi_dir/skills/` as well can create duplicate commands. Superpowers and Ponytail are restored from the package declarations instead. Other local, synced, and work-specific skills are not in this snapshot.
+When upgrading an older snapshot, move the retired `requirements`, `spec`, `plan`, `tasks`, and `implement` directories out of `~/.agents/skills/`; the restore copy does not remove them.
 
-If you use Planning Council, its older templates and shared personas also reference `spec/SKILL.md`, `plan/SKILL.md`, and `planning-council/references/debate-protocol.md` under `~/.claude/skills/`. If those paths are absent, link them to the restored files (or adjust the references locally). Don’t replace an existing Claude skill without checking it first.
+Install the remaining skills in `~/.agents/skills/` only. Pi discovers them there; copying them into `$pi_dir/skills/` as well can create duplicate commands. Superpowers and Ponytail are restored from the package declarations instead. Other local, synced, and work-specific skills are not in this snapshot.
+
+Planning Council's persona setup and bundled debate protocol are described in its [skill instructions](skills/planning-council/SKILL.md). Restoring this snapshot does not modify separate Claude installations.
 
 ### Reconnect MCP servers separately
 
@@ -44,7 +97,7 @@ If you use Planning Council, its older templates and shared personas also refere
 | Dependency | What to restore separately |
 | --- | --- |
 | Planning and review tools | Restore access to your Obsidian vault separately; no vault notes are included. Factory helper scripts require the relevant local tools, such as Graphify for code maps and GitHub CLI for PR review. |
-| Factory SQL lane | After restoring the Factory skills, make sure `factory-manager` and `factory-review` dispatch `sql-reviewer`, not the retired Factory-specific reviewer. Keep `factory-sql-validator` for owner-approved QA evidence. Remove `agents/factory-sql-reviewer.md` if restoring over the old snapshot. |
+| Factory SQL lane | After restoring the Factory skills, make sure `factory-manager` and `factory-review` dispatch `sql-check`, not the retired Factory-specific reviewer. Keep `sql-runner` for owner-approved QA evidence. Remove `agents/factory-sql-reviewer.md` if restoring over the old snapshot. |
 | Palace Knowledge | Restore the skill and access to the vault from approved work sources. The vault is not in this repo. |
 | Machine-specific paths | Some agent definitions and instructions use absolute paths. Adjust them if your home directory or project locations change. |
 | Local tools | Install `fd` with your package manager rather than copying the machine-specific binary (macOS: `brew install fd`). Install Herdr separately if you want the Herdr integrations. |

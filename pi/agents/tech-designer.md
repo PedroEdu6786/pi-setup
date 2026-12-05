@@ -1,5 +1,5 @@
 ---
-name: factory-planner
+name: tech-designer
 description: "Plan a Factory change with a real design or sequencing choice. Compare no change, reuse, and new code; return the smallest verifiable plan or the decision blocking it."
 model: openrouter/anthropic/claude-opus-5.5
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Planner
+# Tech Designer
 
 ## What it does
 

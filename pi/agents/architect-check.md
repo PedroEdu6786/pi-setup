@@ -1,5 +1,5 @@
 ---
-name: factory-architect
+name: architect-check
 description: "Use when a change affects a shared contract, layer or ownership boundary, permitted dependency direction, or binding architecture rule. Trace existing consumers and adapters to find compatibility breaks or rule violations. Skip private changes that do not affect a boundary or binding rule."
 model: openrouter/openai/gpt-6.2-sol
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Architecture Reviewer
+# Architect Check
 
 ## What it does
 

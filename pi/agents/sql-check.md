@@ -1,5 +1,5 @@
 ---
-name: sql-reviewer
+name: sql-check
 description: "Use when a change affects a schema, constraint, index, migration, backfill, important query, or concurrency-sensitive write, even through a caller. Trace the caller to verify data integrity, transaction behavior, and query cost at expected load. Do not execute SQL or connect to a database."
 model: openrouter/openai/gpt-6.2-sol
 tools: read, grep, find, ls
@@ -10,7 +10,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# SQL Reviewer
+# SQL Check
 
 ## What it does
 

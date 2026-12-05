@@ -2,7 +2,7 @@
 
 ## Required contract
 
-Read this contract before `/requirements`, `/spec`, `/plan`, `/tasks` or `/implement`. Obsidian is the canonical store for SDD documentation; the working repository remains the source for code, tests and runtime configuration. Never create repository-local `specs/`, `.claude/specs/` or `openspec/` documentation, duplicate vault notes into the repo, or silently fall back to another backend. This changes storage only: preserve each skill's phase boundaries, approval gates, requirement IDs, templates and verification rules.
+Read this contract when a workflow such as Factory uses Obsidian for change artifacts. Obsidian is the canonical store for those documents; the working repository remains the source for code, tests and runtime configuration. Never create repository-local `specs/`, `.claude/specs/` or `openspec/` documentation for an Obsidian-backed change, duplicate vault notes into the repo, or silently fall back to another backend. Preserve the workflow's phase boundaries, approval gates, requirement IDs, templates, and verification rules.
 
 ## Resolve once, pass explicitly
 
@@ -27,7 +27,7 @@ Read this contract before `/requirements`, `/spec`, `/plan`, `/tasks` or `/imple
       implementation.md            # observed phase/checkpoint results
 ```
 
-Create only artifacts needed by phases actually run; do not fabricate completed phases or approvals. This contract applies to the five generic pipeline skills only; it does not change BillingService-specific workflows or Planning Council.
+Create only artifacts needed by phases actually run; do not fabricate completed phases or approvals. This contract does not change BillingService-specific workflows or standalone Planning Council.
 
 On first write create the change hub and add one relative link from the existing project index to it (preserve all other content). If the confirmed project has no index, create a minimal one and link it from its existing parent index; ask if no appropriate entry point exists. The hub links back to the project and to artifacts that actually exist. Preserve user-authored sections; update links idempotently.
 

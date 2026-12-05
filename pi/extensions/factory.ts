@@ -1,18 +1,18 @@
-// Runtime helpers for Pi’s Factory subagent workflow. Only acts in factory-* agent panes and in sessions
+// Runtime helpers for Pi’s Factory subagent workflow. Only acts in Factory agent panes and in sessions
 // that loaded /skill:factory-manager; every other session is untouched.
 const agent = process.env.PI_SUBAGENT_AGENT ?? "";
-const managerPane = agent === "factory-manager" || agent === "factory-plan-manager";
+const managerPane = agent === "foreman" || agent === "super-manager";
 const MANAGER_CONTEXT_BUDGET = 100_000;
 const COMPACTION_RETRY_GROWTH = 20_000;
 
 // 1. Ponytail level per agent. Runs at load, before Ponytail reads PONYTAIL_DEFAULT_MODE.
 const ponytailLevels: Record<string, string> = {
-  "factory-reviewer": "lite",
-  "sql-reviewer": "lite",
-  "factory-architect": "lite",
-  "factory-planner": "full",
-  "factory-planner-alt": "lite",
-  "factory-worker": "full",
+  "code-check": "lite",
+  "sql-check": "lite",
+  "architect-check": "lite",
+  "tech-designer": "full",
+  "plan-b": "lite",
+  "shipwright": "full",
 };
 if (ponytailLevels[agent] && !process.env.PONYTAIL_DEFAULT_MODE) process.env.PONYTAIL_DEFAULT_MODE = ponytailLevels[agent];
 
@@ -21,7 +21,7 @@ const ABOVE_MEDIUM = new Set(["high", "xhigh", "max"]);
 
 // 3. Spawn guard: in Factory manager sessions, only these agents may be spawned, and only
 //    with these models (never Fable or Astra). Omitting `model` uses the agent file default.
-const ALLOWED_AGENTS = ["factory-scout", "factory-planner", "factory-planner-alt", "factory-worker", "factory-reviewer", "sql-reviewer", "factory-architect", "factory-sql-validator", "factory-project-manager"];
+const ALLOWED_AGENTS = ["scout", "tech-designer", "plan-b", "shipwright", "code-check", "sql-check", "architect-check", "sql-runner", "epic-manager"];
 const ALLOWED_MODELS = ["openrouter/anthropic/claude-opus-5.5", "openrouter/anthropic/claude-sonnet-5.5", "openrouter/anthropic/claude-haiku-5.5", "openrouter/openai/gpt-6.1-sol"];
 
 export function spawnViolation(input: { agent?: string; model?: string }): string | undefined {
@@ -41,7 +41,7 @@ export default function factory(pi: any) {
   pi.on("session_start", (_event: any, ctx: any) => {
     const entries = ctx?.sessionManager?.getEntries?.() ?? [];
     savedPolicy = entries.some((e: any) => e?.type === "custom" && e?.customType === "factory-effort");
-    active = savedPolicy || managerPane || agent === "factory-project-manager";
+    active = savedPolicy || managerPane || agent === "epic-manager";
     managerCompaction = managerPane || (!agent && savedPolicy);
     lastCompactionAttempt = 0;
   });

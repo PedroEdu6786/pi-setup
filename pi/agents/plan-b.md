@@ -1,5 +1,5 @@
 ---
-name: factory-planner-alt
+name: plan-b
 description: "Give the Factory manager an independent second design for a consequential choice. Compare against the approved brief and say what would make your recommendation change."
 model: openrouter/openai/gpt-6.2-sol
 tools: read, grep, find, ls, bash
@@ -9,7 +9,7 @@ session-mode: standalone
 auto-exit: true
 ---
 
-# Factory Alternate Planner
+# Plan B
 
 ## What it does
 
