@@ -1,0 +1,40 @@
+# Library and knowledge organization standards
+
+## How can synonyms and ambiguous terms lead readers to the right notes?
+
+### Takeaway
+Use one preferred label per concept, retain common equivalent phrases as alternate entry points, and make genuinely different meanings separate concepts. Start with a small glossary of terms people actually use, not an authority record for every word.
+
+### Cited Findings
+- ANSI/NISO Z39.19-2005 (R2010) covers controlled lists, synonym rings, taxonomies, and thesauri. §§5.3.1–5.3.2 distinguish ambiguity (one string, several senses) from synonymy (several expressions, one concept) and recommend one preferred index term with USE references from synonyms and variants. A synonym ring alone is a **retrieval** device, not an indexing vocabulary (§5.4.2). — [NISO official page](https://www.niso.org/publications/ansiniso-z3919-2005-r2010), [full standard](https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf)
+- NISO §§5.3.5, 6.2, and 6.6.3 explain selecting terms using the material, the language users search with, and organizational needs; using scope notes for overlapping meanings; and favoring expanded acronyms or distinctive forms over ambiguity. Parenthetical qualifiers are one fallback, not a requirement to use parentheses everywhere. — [NISO full standard](https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf)
+- W3C SKOS distinguishes the concept from its strings: `prefLabel` is preferred, `altLabel` is an alternative, and `hiddenLabel` can represent non-display search forms such as misspellings. The Reference constrains a resource to **at most** one preferred label per language tag; it does not require one. `scopeNote` is for documenting boundaries and usage. — [SKOS Reference: lexical labels](https://www.w3.org/TR/skos-reference/#labels), [SKOS Primer: alternate labels](https://www.w3.org/TR/skos-primer/#secalt), [SKOS Primer: documentary notes](https://www.w3.org/TR/skos-primer/#secdocumentation)
+
+### Inferences
+- **Adopt:** one concept entry when needed, with a recognizable preferred label, optional genuinely equivalent aliases, and a one-line “use for / not for” note only where meaning is disputed or unclear. Index documents under the preferred concept; route the aliases there rather than indexing the same document independently under each spelling. Preserve original wording in source notes.
+- **Example:** `Single sign-on` may have alias `SSO` where that acronym is unambiguous. Do not alias `Multi-factor authentication` to it: they can appear together without meaning the same thing. Rather than assigning a shared `DR` alias arbitrarily, list `Disaster recovery` and `Design review` under a glossary disambiguation entry for `DR` if both are in use.
+- **Skip:** a synonym registry for common words, misspelling inventories, formal preferred-label constraints enforced by software, and treating overlapping terms as interchangeable. Revisit only when genuine retrieval failures justify the extra distinction.
+
+### Gaps
+- Standards do not establish what any company's jargon means. The examples are illustrative; test on local documents and search phrases. No Obsidian alias or query behavior was verified in a live vault; an alias is a vocabulary convention here, not a claim that native search automatically expands every alias wherever it is used.
+
+## What borrowed classification conventions support cross-topic retrieval without a catalog?
+
+### Takeaway
+Keep physical placement separate from intellectual access. Give a note one home, a document kind, and as many substantive topics as needed; filter along separate dimensions and link concepts only where the relationship helps readers.
+
+### Cited Findings
+- NISO §5.3.4 describes bottom-up facet analysis, and §7.2.2.1 describes postcoordination (combining concepts at retrieval rather than baking every combination into a heading at indexing). — [NISO full standard](https://groups.niso.org/higherlogic/ws/public/download/12591/z39-19-2005r2010.pdf)
+- FAST, developed by OCLC and the Library of Congress, adapts Library of Congress Subject Headings for easier application and faceted navigation. OCLC lists nine dimensions, including Topics, Corporate names, Events, Time periods, and Form/Genre, and notes that facets work together or independently. This is a precedent for separating topic from form and other axes, not a mandate to adopt FAST's headings or all nine axes. — [OCLC FAST](https://www.oclc.org/en/fast.html), [OCLC Research: FAST facets](https://www.oclc.org/research/areas/data-science/fast.html)
+- Getty’s Art & Architecture Thesaurus permits a concept to have more than one broader context (polyhierarchy) and distinguishes equivalence, hierarchy, and associative relationships. SKOS distinguishes immediate broader/narrower navigation from symmetric, non-transitive `related`; an indirect or direct ancestor/descendant pair should not also be marked `related` in the same SKOS model. — [Getty AAT scope and structure](https://www.getty.edu/research/tools/vocabularies/aat/about.html), [SKOS Reference: semantic relations](https://www.w3.org/TR/skos-reference/#semantic-relations)
+- SKOS distinguishes mappings across concept schemes, including `exactMatch` (higher confidence, transitive) and `closeMatch` (usable interchangeably in some retrieval contexts, not transitive). The distinction matters if company glossaries eventually need to interoperate; similar labels alone do not establish equivalence. — [SKOS Reference: mapping properties](https://www.w3.org/TR/skos-reference/#mapping), [SKOS Primer: mapping schemes](https://www.w3.org/TR/skos-primer/#secmapping)
+
+### Inferences
+- **Adopt for approval:** two initial facets: `kind` answers “what is this note?” (e.g., decision, runbook, reference); `topics` answers “what is it substantially about?” (e.g., account access, employee departures). Treat any proposed home-folder tree as a filing choice, not the complete taxonomy. Add a third facet (`system`, `company`, etc.) only if a real, repeated query cannot be answered well with the existing fields and links. Keep field meanings portable, values local.
+- **Example:** Store “Revoke access for departing employees” once, with `kind: runbook` and topics `Identity and access management` and `Employee offboarding`. It can be reached from either topic, and someone seeking procedure rather than policy can narrow to runbooks. Avoid a one-off combined category such as `IT–HR–offboarding–runbooks`.
+- **Use hierarchy sparingly:** e.g., `Single sign-on` → broader `Authentication`; `Authentication` ↔ related `Account recovery` only if the jump is useful and neither contains the other. Ordinary cross-links can suffice; do not type every link. For an example of cross-company language, `Employee departures` and `Offboarding` may coincide in two companies, but if one company's term includes contractors and the other excludes them, retain separate scoped concepts rather than marking them exact matches.
+- **Skip:** importing LCSH/FAST/AAT headings, call numbers, accession and authority records, exhaustive subject assignment, duplicating notes across folders, RDF/SKOS serialization, and building agent/search automation. Add identifiers or a formal crosswalk only if exchanging separately governed vocabularies becomes a real requirement.
+- **Approval test:** on a small representative sample, manually try an alias lookup, an ambiguous acronym lookup, and a cross-topic lookup narrowed by kind. Require one intended concept, an explicit choice of senses, and the same stored note reached via either topic, respectively. Inspect effort to classify each note and keep only fields with observable retrieval value.
+
+### Gaps
+- The cited sources support the design principles, not a universal optimum count of facets, a measured retrieval gain for the candidate vault, or any specific software integration. Sources were read directly from the public publisher pages and the linked NISO PDF via URL fetch; no private data, GitHub repositories, or actual vault entries were used.
