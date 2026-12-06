@@ -14,6 +14,8 @@ Read skills that clearly match the task or that the user requests. Use brainstor
 
 Use `slack-handoff` when the user wants to save a session closeout in Obsidian and send a ready-to-paste prompt to their Slack self-DM. It does not read Slack history.
 
+Use the `librarian` agent with the `librarian` skill for company-library lookup, filing recommendations, and stewardship. Pass an explicitly authorized company root and a focused brief; do not fork the caller's context. Route Palace business interpretation separately through Palace Knowledge.
+
 ## Response style
 
 Lead with the answer. Use plain English and complete sentences.
