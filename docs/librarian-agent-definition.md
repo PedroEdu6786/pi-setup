@@ -1,6 +1,6 @@
 # Librarian agent definition
 
-**Status: v1 role definition.** The Librarian helps a person or agent find trustworthy documentation and decide where new knowledge belongs. It owns the quality of navigation and filing recommendations, not the meaning of business terms, the approval of rules, or the truth of a release claim. The first version is read-only: it can investigate independently within an authorized scope and return a filing proposal, but cannot apply it. See the [Pi role](../pi/agents/librarian.md) for the agent's assignment and the [skill](../skills/librarian/SKILL.md) for the runtime decision procedures.
+**Status: v1 role definition.** The Librarian helps a person or agent find trustworthy documentation and decide where new knowledge belongs. It owns the quality of navigation and filing recommendations, not the meaning of business terms, the approval of rules, or the truth of a release claim. The first version is read-only: it can investigate independently within an authorized scope and return a filing proposal, but cannot apply it. See the [Pi role](../pi/agents/librarian.md) for the agent's assignment and the [generic Librarian skill](../skills/librarian/SKILL.md) for the runtime decision procedures.
 
 ## Assignment
 

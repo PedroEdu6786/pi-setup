@@ -19,3 +19,6 @@ node_modules/
 /pi/npm/
 /pi/git/
 /pi/bin/
+# Machine-local company bindings and specialist skills; publish templates only.
+/skills/palace-librarian/
+/skills/palace-knowledge/

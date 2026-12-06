@@ -1,0 +1,15 @@
+---
+name: example-librarian
+description: "Use when reading or filing knowledge in the explicitly selected company Obsidian vault."
+license: Apache-2.0
+metadata:
+  version: "1.0"
+---
+
+# Company Librarian binding
+
+When the user explicitly invokes this skill, select `<absolute-path-to-company-vault>` for this task. Replace the placeholder before use. Discovering or loading this skill automatically, seeing a project name, or working in the folder does not authorize reading the vault. Respect any narrower limit the user sets; if the requested scope conflicts with this binding, clarify before reading.
+
+Use the `librarian` agent with the selected root, exact task, and a focused brief. Do not fork the caller's session. If already acting as `librarian`, or delegation is unavailable, load the installed `librarian` skill (`../librarian/SKILL.md`, relative to this skill directory) and work read-only. Never edit, move, delete, or publish notes.
+
+Start with `Overview.md` and `Filing Guide/index.md`; then open the relevant chapter and source note. Follow the guide to `Filing Guide/Specialists/index.md` for referrals when applicable. If the root or a route is missing, report it rather than substituting another vault. A specialist profile is not permission to use a different vault or access it through another model.

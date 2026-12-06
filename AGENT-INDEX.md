@@ -24,7 +24,7 @@ The agent IDs are distinct from the workflow commands: [`/skill:factory-manager`
 
 | Agent | When to use it |
 | --- | --- |
-| [`librarian`](pi/agents/librarian.md) | Finds and cites company documentation, recommends one filing home, and flags conflicts or repetition. Read-only; pass the authorized company root. See the [skill](skills/librarian/SKILL.md) and [vault layout example](docs/librarian-vault-layout.md). |
+| [`librarian`](pi/agents/librarian.md) | Finds and cites company documentation, recommends one filing home, and flags conflicts or repetition. Read-only; pass the authorized company root. See the [generic Librarian skill](skills/librarian/SKILL.md) and [vault layout example](docs/librarian-vault-layout.md). |
 | [`palace-knowledge`](pi/agents/palace-knowledge.md) | Investigates Palace terminology, workflows, system ownership, and business rules using the authorized knowledge sources. |
 
 ## Planning Council personas

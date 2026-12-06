@@ -1,6 +1,6 @@
 # Replicate the Librarian vault layout
 
-Create a separate Obsidian vault for each company that needs its own knowledge and access boundary. Reuse **the layout and blank Filing Guide**, not another company's notes, links, or permissions. The Pi restore installs the [Librarian agent](../pi/agents/librarian.md) and [skill](../skills/librarian/SKILL.md), but does not create or migrate a vault.
+Create a separate Obsidian vault for each company that needs its own knowledge and access boundary. Reuse **the layout and blank Filing Guide**, not another company's notes, links, or permissions. The Pi restore installs the [Librarian agent](../pi/agents/librarian.md) and [generic skill](../skills/librarian/SKILL.md), but does not create or migrate a vault. Give the agent an explicitly authorized root, or create a private shortcut from the binding skeleton below.
 
 ## Example layout
 
@@ -61,6 +61,21 @@ Create a separate Obsidian vault for each company that needs its own knowledge a
 3. **Fill in the [blank Filing Guide](../skills/librarian/assets/Filing%20Guide/index.md).** Replace placeholders with the company's approved paths, exceptions, and retention rules. A project-specific exception belongs on its index. The guide tells the Librarian *where* to file; the [runtime decision rules](../skills/librarian/references/decisions.md) tell it *how* to decide. Keep these separate.
 4. **If needed, add a specialist profile.** Link `Specialists/index.md` from the Filing Guide, then link an individual profile from that directory. A profile names the role or agent ID, what triggers a referral, what evidence to return, and when to defer to an owner. It does not grant access, tools, or delegation. V1 asks the caller to route the specialist; if its default workspace is not authorized, the referral stays blocked until access can be restricted.
 5. **Open the folder as a vault in Obsidian.** Start at `Overview.md`; use the graph to explore the links after adding them, not to infer authority. Ask Pi, for example: “Use `librarian` with the explicitly authorized root `/absolute/path/to/example-company-library`. Where should I file this result, and what should link to it?” Do not infer isolation from vault names; enforce access separately in file, sync, and agent permissions.
+
+## Optional: create a private company shortcut
+
+Copy the [binding skeleton](../skills/librarian/assets/company-librarian.SKILL.md.template) into a new local skill directory. Run this only after installing the generic skill and creating the vault:
+
+```sh
+binding="$HOME/.agents/skills/example-librarian"
+(
+  set -eu
+  mkdir "$binding"
+  cp skills/librarian/assets/company-librarian.SKILL.md.template "$binding/SKILL.md"
+)
+```
+
+Edit the local file: make its `name` match the directory, set a company-specific description, and replace `<absolute-path-to-company-vault>` with the allowed root. Then run `/skill:example-librarian` in Pi (reload if needed). The shortcut passes a focused, read-only brief with the selected root to the generic agent. It doesn't copy the Filing Guide. Keep completed bindings and specialist skills out of Git and shared snapshots; only the placeholder template is published. A missing root or Guide is not permission to try another vault.
 
 ## Check the routes with a fictional example
 

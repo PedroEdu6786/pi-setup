@@ -4,12 +4,12 @@ description: "Use when locating or filing Obsidian knowledge, resolving glossary
 license: Apache-2.0
 metadata:
   author: pecruz
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## Activation Contract
 
-Use for company-library lookup, filing recommendations, and documentation stewardship. Read [the decision rules](references/decisions.md) before answering. Use the selected company's Filing Guide for actual paths, retention, and exceptions.
+Use for company-library lookup, filing recommendations, and stewardship. Read [the decision rules](references/decisions.md) before answering. The selected vault's Filing Guide supplies real paths, retention, and exceptions. A separately invoked local binding can select that vault for the caller; the caller passes the resulting authorized root to the agent.
 
 ## Hard Rules
 
@@ -25,7 +25,7 @@ Use for company-library lookup, filing recommendations, and documentation stewar
 
 ## Execution Steps
 
-1. Confirm authorized root, task, and any material scope. Read the company Overview and applicable Filing Guide chapter. If absent, report it and label any recommendation provisional; use Hold if the gap changes placement.
+1. Confirm the caller's explicitly authorized root and narrower scope, if any. Read the Overview, Filing Guide index, and applicable chapter when in scope. If a route is missing, report it and label recommendations provisional; use Hold if the gap changes placement.
 2. Follow the relevant project, glossary, module, work, or handoff entry point. Open the supporting note and section. Search by scope, alias, or ID before proposing a new note.
 3. Return a cited answer or one proposed home plus links. Separate any owner decision or missing evidence from the recommendation.
 
@@ -37,3 +37,4 @@ Lead with the answer or filing action. Give the source path and section, applica
 
 - [Decision rules](references/decisions.md)
 - [Blank Filing Guide](assets/Filing%20Guide/index.md)
+- [Local binding skeleton](assets/company-librarian.SKILL.md.template)
