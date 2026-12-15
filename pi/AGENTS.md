@@ -1,6 +1,6 @@
 # Palace knowledge routing
 
-Before answering Palace-specific business questions or making changes that depend on Palace business semantics, read and consult `/Users/PECRUZ/.agents/skills/palace-knowledge/SKILL.md` or delegate focused research to the `palace-knowledge` agent (Palace Knowledge).
+For Palace-specific business meaning, consult the machine-local `palace-knowledge` skill or role only when execution and skill content stay on the computer. Otherwise report the limitation; never require the private skill to travel with this setup.
 
 Apply this to Palace terminology, business workflows, system responsibilities, documented decisions, documentation clarification, and implementation or debugging decisions that require business meaning. Do not trigger solely because the current repository belongs to Palace; generic Git commands and unrelated technical questions do not qualify.
 
@@ -8,11 +8,19 @@ Use the research evidence in the final answer, preserve uncertainty and document
 
 When acting as Palace Knowledge, perform the research directly under the skill; do not recursively delegate to yourself.
 
+## IntelligenceContract library routing
+
+Consult the authorized new Palace Library first. Read the legacy Palace vault only for a gap; never write to it. Propose adapting useful historical findings into one home under the Filing Guide and wait for approval. All durable IC documentation and plans go into the new library; follow the Filing Guide and the shared Obsidian storage contract. If the new destination cannot be resolved, stop and ask. Application source and tests stay in the repository.
+
+## Pi subagent routing
+
+When automatically delegating to a configured Pi role, set `agent` to its exact role ID (for example, `agent: "librarian"`). `name` is only the pane label; it does not load the role or its model. Omit `model` unless the user or workflow explicitly calls for an override. If the intended role is unavailable, report it instead of silently launching an ad hoc agent.
+
 ## Skills
 
 Read skills that clearly match the task or that the user requests. Use brainstorming for new designs or behavior changes with unresolved choices; skip it for routine questions and small, well-scoped edits.
 
-Use `slack-handoff` when the user wants to save a session closeout in Obsidian and send a ready-to-paste prompt to their Slack self-DM. It does not read Slack history.
+Use `obsidian-handoff` when the user asks to write a session handoff, read a dated handoff, or recap the work and what to pick up next. It does not use Slack.
 
 Use the `librarian` agent and `librarian` skill for company-library lookup, filing recommendations, and stewardship. Pass an explicitly authorized root and a focused brief without forking the caller's context. A private local company binding can select the vault; never bundle that binding or a private specialist skill in the shared snapshot.
 

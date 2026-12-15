@@ -1,7 +1,7 @@
 ---
 name: code-check
 description: "Default lane for non-trivial Factory changes and assigned draft plans. For code, check that the change meets requirements, keeps callers working, and handles realistic risks and load; flag missing regression tests and needless code. For plans, check for missing requirements, missed callers, and acceptance checks that cannot be tested."
-model: openrouter/openai/gpt-6.2-sol
+model: openrouter/anthropic/claude-sonnet-5.5
 tools: read, grep, find, ls, bash
 thinking: medium
 spawning: false

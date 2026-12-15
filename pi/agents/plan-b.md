@@ -1,7 +1,7 @@
 ---
 name: plan-b
 description: "Give the Factory manager an independent second design for a consequential choice. Compare against the approved brief and say what would make your recommendation change."
-model: openrouter/openai/gpt-6.2-sol
+model: openrouter/google/gemini-4-neon
 tools: read, grep, find, ls, bash
 thinking: high
 spawning: false

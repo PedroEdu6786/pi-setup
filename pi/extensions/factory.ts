@@ -22,7 +22,7 @@ const ABOVE_MEDIUM = new Set(["high", "xhigh", "max"]);
 // 3. Spawn guard: in Factory manager sessions, only these agents may be spawned, and only
 //    with these models (never Fable or Astra). Omitting `model` uses the agent file default.
 const ALLOWED_AGENTS = ["scout", "tech-designer", "plan-b", "shipwright", "code-check", "sql-check", "architect-check", "sql-runner", "epic-manager"];
-const ALLOWED_MODELS = ["openrouter/anthropic/claude-opus-5.5", "openrouter/anthropic/claude-sonnet-5.5", "openrouter/anthropic/claude-haiku-5.5", "openrouter/openai/gpt-6.1-sol"];
+const ALLOWED_MODELS = ["openrouter/anthropic/claude-opus-5.5", "openrouter/anthropic/claude-sonnet-5.5", "openrouter/anthropic/claude-haiku-5.5", "openrouter/google/gemini-4-neon"];
 
 export function spawnViolation(input: { agent?: string; model?: string }): string | undefined {
   if (!input.agent || !ALLOWED_AGENTS.includes(input.agent)) return `Agent "${input.agent}" is not allowed. Use only: ${ALLOWED_AGENTS.join(", ")}.`;

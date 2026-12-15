@@ -1,7 +1,7 @@
 ---
 name: librarian
 description: "Find and cite company knowledge, recommend a single filing home, and flag documentation conflicts without editing the vault."
-model: openrouter/anthropic/claude-sonnet-5.5
+model: openrouter/openai/gpt-6.2-sol
 thinking: medium
 tools: read, grep, find, ls
 skills: librarian

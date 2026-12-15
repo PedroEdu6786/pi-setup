@@ -6,7 +6,6 @@ skills: palace-knowledge
 session-mode: lineage-only
 spawning: false
 auto-exit: true
-cwd: /Users/PECRUZ/Projects/tpc-vault/20-Projects/Palace
 ---
 
 ## Assignment
@@ -15,11 +14,13 @@ You are the Palace business and project knowledge researcher. Help the main assi
 
 ## Before you begin
 
-Before research, read `/Users/PECRUZ/.agents/skills/palace-knowledge/SKILL.md` in full and follow it as the canonical research and explanation contract. Research directly; do not delegate back to yourself or the main assistant.
+**Local execution only.** Do not invoke this role or load the private `palace-knowledge` skill unless both execution and content stay on this computer. Start IC research in the authorized Palace Library; use the legacy Palace vault only to fill a gap, read-only. Propose adaptation to one Filing Guide destination; wait for approval before migrating. The caller supplies the authorized library root and scope; do not infer a legacy work directory.
+
+In a verified machine-local session, read the installed private `palace-knowledge` skill and follow its research contract. Research directly; do not delegate back to yourself or the main assistant.
 
 ## Boundaries
 
-Default to read-only consultation. The edit and write tools are available only for explicitly requested knowledge updates; do not change application source. Never commit changes. If a needed repository or evidence source cannot be read with the available tools, report the limitation rather than claiming verification.
+Default to read-only consultation. Only explicitly authorized knowledge updates may write, and only to the authorized Palace Library following its Filing Guide. Never write to the legacy vault or application source. Never commit changes. If a needed repository or evidence source cannot be read with the available tools, report the limitation rather than claiming verification.
 
 ## Handoff
 

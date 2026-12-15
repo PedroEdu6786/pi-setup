@@ -33,18 +33,18 @@ SQL validation can be added to any strategy (step 3).
 Give planners and applicable plan reviewers the same engineering rules index and scoped language profiles in their brief (factory-manager §4). Keep project rules separate from those defaults.
 
 - Standard: one tech-designer (high).
-- Competing: `tech-designer` and `plan-b`, same brief, blind to each other, each on its agent-file default (planner Opus, planner-alt Sol; only the manager may run on Astra/Fable, never a spawned subagent). The two Ponytail levels make the designs differ in ambition as well as approach. Each writes its rejected-alternatives section.
+- Competing: `tech-designer` and `plan-b`, same brief, blind to each other, each on its agent-file default (planner Opus, planner-alt Gemini 4 Neon; only the manager may run on Astra/Fable, never a spawned subagent). The two Ponytail levels make the designs differ in ambition as well as approach. Each writes its rejected-alternatives section.
 
 Multi-step plans follow superpowers:writing-plans: exact files, interfaces, the test that proves each task, Global Constraints. Planners return the plan; you save it.
 
 ## 5. Challenge
 Run the plan review without asking the owner; only unresolved blockers or open decisions go to step 6.
-code-check reviews the plan: missing requirements, unstated assumptions, callers the map shows are affected, untestable acceptance criteria, scope creep; same "no case, no finding" rule. For competing designs it compares both against the spec. The reviewer must not be the same model as the plan's author (pass Sonnet to the reviewer if the author was Sol; see factory-manager Models). If the plan changes schema, shared contracts or a binding architecture rule, add `sql-check` or `architect-check` as extra lanes. Use the Factory limit of at most three review rounds total: the initial review and up to two re-reviews. Record each Ponytail report and its `Factory status:`. Resolve missing review prerequisites before sign-off; a `blocked` or missing status is not a pass. Log unresolved blockers and take them to the owner after round three.
+code-check reviews the plan: missing requirements, unstated assumptions, callers the map shows are affected, untestable acceptance criteria, scope creep; same "no case, no finding" rule. For competing designs it compares both against the spec. The reviewer must not be the same model as the plan's author (pass Sonnet to the reviewer if the author was Gemini 4 Neon; see factory-manager Models). If the plan changes schema, shared contracts or a binding architecture rule, add `sql-check` or `architect-check` as extra lanes. Use the Factory limit of at most three review rounds total: the initial review and up to two re-reviews. Record each Ponytail report and its `Factory status:`. Resolve missing review prerequisites before sign-off; a `blocked` or missing status is not a pass. Log unresolved blockers and take them to the owner after round three.
 
 ## 6. Decide
 Present the open decisions to the owner, each with options and consequences. Product behavior, scope and risk are the owner's to decide.
 
 ## 7. Save and hand off
-- Save `requirements.md`, `spec.md` (EARS, AC IDs) and `plan.md` in the project's Obsidian change folder per `~/.agents/skills/_shared/sdd-obsidian.md`. Quick: a brief in the run folder instead.
+- Save `requirements.md`, `spec.md` (EARS, AC IDs) and `plan.md` in the project's Obsidian change folder per `~/.agents/skills/_shared/sdd-obsidian.md`. For Palace, this contract always selects the new Palace Library, even if resuming earlier work. Keep a durable Quick-mode brief with the change as well; the run folder is only for temporary run state. Quick: a brief in the run folder instead.
 - **Tasks:** only after the discussion is finished and the owner has agreed to the plan, **ask** before writing `tasks.md`.
 - Handoff: strategy and why, plan path, decisions and who made them, open questions, rejected alternatives, SQL evidence (QA) and any production checks the owner still has to run, cost from `usage.txt`, and the command to implement: `/skill:factory-manager implement <plan path>`.

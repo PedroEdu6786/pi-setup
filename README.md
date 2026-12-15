@@ -23,7 +23,7 @@ flowchart LR
 ```
 
 - [`pi/`](pi/) — agent prompts, local extensions and tests, package settings, and a custom theme.
-- [`skills/`](skills/) — Factory workflows, Planning Council, Slack handoffs, the Librarian, and shared engineering rules.
+- [`skills/`](skills/) — Factory workflows, Planning Council, Obsidian handoffs, the Librarian, and shared engineering rules.
 - [`shared-agents/`](shared-agents/) — six Planning Council personas, each with a different review perspective.
 
 ## How I use it
@@ -42,7 +42,7 @@ flowchart LR
 | Agree on a plan before building | [`/skill:factory-plan`](skills/factory-plan/SKILL.md) clarifies scope and coordinates the design without implementing it. |
 | Stress-test a consequential design | [Planning Council](skills/planning-council/SKILL.md) compares independent proposals and hands off a spec and plan. It runs separately from Factory. |
 | Review a pull request | [`/skill:factory-review`](skills/factory-review/SKILL.md) runs the relevant review lanes and drafts feedback for approval. |
-| Close a session and hand work to another agent | [`/skill:slack-handoff <task>`](skills/slack-handoff/SKILL.md) saves the full handoff in Obsidian and sends a short prompt to your Slack self-DM after approval. |
+| Save a session checkpoint or pick up yesterday’s work | Use [`/skill:obsidian-handoff`](skills/obsidian-handoff/SKILL.md) with `write a handoff for the session`, `read yesterday's handoff`, or `summarize what we worked on`. |
 | Find or file company knowledge | [`librarian`](pi/agents/librarian.md) finds sources and recommends a home without editing notes. See the [replicable Obsidian layout and local binding example](docs/librarian-vault-layout.md). |
 
 See the [Agent Index](AGENT-INDEX.md) for individual roles and the [engineering rules](skills/_shared/factory-engineering-rules.md) for what planners, builders, and reviewers check.
@@ -91,7 +91,7 @@ Before copying, move these files out of `$pi_dir/agents/` (names listed without 
 - **Old generic overrides:** `architect`, `code-design-adviser`, `ic-code-design-adviser`, `implementation-author`, `planner`, `reviewer`, `worker`.
 - **Previous Factory IDs:** `factory-worker`, `factory-reviewer`, `factory-architect`, `factory-sql-reviewer`, `sql-reviewer`, `factory-manager`, `factory-plan-manager`, `factory-project-manager`, `factory-scout`, `factory-planner`, `factory-planner-alt`, `factory-sql-validator`, `project-lead`.
 
-Also move the retired `requirements`, `spec`, `plan`, `tasks`, and `implement` directories out of `~/.agents/skills/`. The restore copy does not delete them. The Pi subagent package may still provide some generic agents outside Factory.
+Also move the retired `requirements`, `spec`, `plan`, `tasks`, `implement`, and `slack-handoff` directories out of `~/.agents/skills/`. The restore copy does not delete them. The Pi subagent package may still provide some generic agents outside Factory.
 
 </details>
 

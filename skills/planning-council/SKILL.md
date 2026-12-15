@@ -13,6 +13,8 @@ Claude hooks and automatic session binding are not installed. For Engram, use th
 
 # Planning Council
 
+**IntelligenceContract artifact routing:** Resolve the authorized new Palace Library and change folder with the [Obsidian storage contract](../_shared/sdd-obsidian.md) before loading or writing artifacts. For IC, `specs/<slug>/` below means that resolved library `Changes/` item, not a repository directory. Pass the same resolved paths to delegated phases and stop if the new library cannot be resolved. The legacy vault is read-only.
+
 ## Propósito
 
 A single planner converges too early: it commits to the first coherent design, decorates it
